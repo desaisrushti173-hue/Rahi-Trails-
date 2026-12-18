@@ -1,0 +1,210 @@
+import guideMrunmayee from '../assets/images/guide-mrunmayee.jpg';
+import guideSrushti from '../assets/images/guide-srushti.jpg';
+import guideShravani from '../assets/images/guide-shravani.jpg';
+import guideArundhati from '../assets/images/guide-arundhati.jpg';
+
+export const INITIAL_GUIDES = [
+  {
+    id: 'guide-1',
+    name: 'Mrunmayee Shirgaonkar',
+    email: 'mrunmayee.shirgaonkar@rahitrails.demo',
+    mobile: '9823411204',
+    age: 23,
+    address: 'Tilak Ali, Ratnagiri 415612',
+    avatar: guideMrunmayee,
+    verificationStatus: 'verified',
+    communicationReviewStatus: 'Pending Review',
+    communicationReviewNotes: 'Demo profile only; placeholder video is not communication review evidence.',
+    introVideoFileName: 'Mock demo preview',
+    isSampleDemo: true,
+    languages: ['Marathi', 'Hindi', 'English', 'Konkani'],
+    areasCovered: ['Ratnadurg Fort', 'Thibaw Palace', 'Aare-Ware Beach'],
+    experienceYears: 3,
+    hourlyRate: 450,
+    rating: 4.9,
+    reviewCount: 42,
+    completedTours: 68,
+    shortBio:
+      'Local history enthusiast and coastal trail storyteller from Tilak Ali who brings Maratha sea-fort architecture and Ratnagiri’s Burmese royal chapter to life.',
+    localKnowledge: [
+      'Kanhoji Angre’s naval strategy and hidden water cisterns inside Ratnadurg Fort',
+      'Untold archival stories of King Thibaw’s 1885–1916 exile in Ratnagiri',
+      'Secret photography viewpoints along the Aare-Ware coastal ridge',
+    ],
+    reviews: [
+      {
+        id: 'rev-1',
+        touristName: 'Ananya Kulkarni',
+        date: 'Nov 2026',
+        rating: 5,
+        comment:
+          'Mrunmayee knows every bastion and stone of Ratnadurg Fort. Her stories about King Thibaw made Thibaw Palace our favourite stop in Ratnagiri!',
+      },
+      {
+        id: 'rev-2',
+        touristName: 'Rohan Mehta',
+        date: 'Oct 2026',
+        rating: 5,
+        comment:
+          'Punctual, warm, and genuinely passionate about Konkan history. Highly recommended for heritage walks.',
+      },
+    ],
+    availability: {
+      days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+      workingHours: { start: '07:00', end: '19:00' },
+      slots: [
+        '07:00 AM - 09:00 AM',
+        '09:30 AM - 11:30 AM',
+        '03:30 PM - 05:30 PM',
+        '05:30 PM - 07:00 PM',
+      ],
+      blockedDates: [],
+    },
+  },
+  {
+    id: 'guide-2',
+    name: 'Srushti Desai',
+    email: 'srushti.desai@rahitrails.demo',
+    mobile: '9890445123',
+    age: 23,
+    address: 'Malgund Road, Near Ganpatipule 415615',
+    avatar: guideSrushti,
+    verificationStatus: 'verified',
+    communicationReviewStatus: 'Pending Review',
+    communicationReviewNotes: 'Demo profile only; placeholder video is not communication review evidence.',
+    introVideoFileName: 'Mock demo preview',
+    isSampleDemo: true,
+    languages: ['Marathi', 'Hindi', 'English'],
+    areasCovered: ['Ganpatipule', 'Aare-Ware Beach', 'Jaigad Fort'],
+    experienceYears: 4,
+    hourlyRate: 500,
+    rating: 4.9,
+    reviewCount: 57,
+    completedTours: 91,
+    shortBio:
+      'Born and raised near Ratnagiri, I guide families and solo travellers through Ganpatipule’s temple traditions, coastal biodiversity, and quiet ridge trails.',
+    localKnowledge: [
+      'Best timings for peaceful Ganpatipule temple darshan and hill pradakshina walk',
+      'Kavi Keshavsut literary heritage trail in Malgund',
+      'Coastal flora, laterite rock formations, and Jaigad estuary tide spots',
+    ],
+    reviews: [
+      {
+        id: 'rev-3',
+        touristName: 'Meera Nair',
+        date: 'Nov 2026',
+        rating: 5,
+        comment:
+          'Srushti made my parents feel completely comfortable during our morning Ganpatipule walk. Thoughtful pacing and deep cultural insight.',
+      },
+    ],
+    availability: {
+      days: ['Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+      workingHours: { start: '07:00', end: '18:30' },
+      slots: [
+        '07:00 AM - 09:00 AM',
+        '09:30 AM - 11:30 AM',
+        '03:30 PM - 05:30 PM',
+      ],
+      blockedDates: [],
+    },
+  },
+  {
+    id: 'guide-3',
+    name: 'Shravani Bapat',
+    email: 'shravani.bapat@rahitrails.demo',
+    mobile: '9765221890',
+    age: 22,
+    address: 'Pawas Bazar Peth, Ratnagiri 415616',
+    avatar: guideShravani,
+    verificationStatus: 'verified',
+    communicationReviewStatus: 'Pending Review',
+    communicationReviewNotes: 'Demo profile only; placeholder video is not communication review evidence.',
+    introVideoFileName: 'Mock demo preview',
+    isSampleDemo: true,
+    languages: ['Marathi', 'Hindi', 'English', 'Konkani'],
+    areasCovered: ['Pawas', 'Thibaw Palace', 'Ratnadurg Fort'],
+    experienceYears: 3,
+    hourlyRate: 425,
+    rating: 4.8,
+    reviewCount: 36,
+    completedTours: 54,
+    shortBio:
+      'Nature lover and Ratnagiri local offering calm, deeply authentic spiritual walks in Pawas alongside heritage trails across Ratnagiri town.',
+    localKnowledge: [
+      'Life and philosophy of Swami Swaroopanand at Pawas Ashram',
+      'Traditional red-laterite Konkani wada architecture and mango groves',
+      'Golden-hour coastal viewpoints around Ratnadurg and Bhatye bridge',
+    ],
+    reviews: [
+      {
+        id: 'rev-4',
+        touristName: 'Sandeep Deshpande',
+        date: 'Oct 2026',
+        rating: 5,
+        comment:
+          'Shravani gave us the most peaceful morning in Pawas. Felt like exploring Konkan with an old family friend.',
+      },
+    ],
+    availability: {
+      days: ['Mon', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+      workingHours: { start: '07:00', end: '18:00' },
+      slots: [
+        '07:00 AM - 09:00 AM',
+        '09:30 AM - 11:30 AM',
+        '12:00 PM - 02:00 PM',
+        '03:30 PM - 05:30 PM',
+      ],
+      blockedDates: [],
+    },
+  },
+  {
+    id: 'guide-4',
+    name: 'Arundhati Bhopale',
+    email: 'arundhati.bhopale@rahitrails.demo',
+    mobile: '9850113492',
+    age: 23,
+    address: 'Maruti Mandir Area, Ratnagiri 415612',
+    avatar: guideArundhati,
+    verificationStatus: 'verified',
+    communicationReviewStatus: 'Pending Review',
+    communicationReviewNotes: 'Demo profile only; placeholder video is not communication review evidence.',
+    introVideoFileName: 'Mock demo preview',
+    isSampleDemo: true,
+    languages: ['Marathi', 'Hindi', 'English', 'Gujarati'],
+    areasCovered: ['Jaigad Fort', 'Ganpatipule', 'Pawas'],
+    experienceYears: 4,
+    hourlyRate: 475,
+    rating: 4.9,
+    reviewCount: 39,
+    completedTours: 61,
+    shortBio:
+      'Proud Ratnagiri resident and Konkan cultural storyteller specializing in coastal sea forts, traditional festivals, and heritage village trails.',
+    localKnowledge: [
+      'Jaigad Fort’s 17th-century coastal defence design and Shastri river estuary trails',
+      'Jaigad Lighthouse timings and Karhateshwar temple cove stories',
+      'Konkan folk traditions, Shimga celebrations, and local temple history',
+    ],
+    reviews: [
+      {
+        id: 'rev-5',
+        touristName: 'Komal Patel',
+        date: 'Nov 2026',
+        rating: 5,
+        comment:
+          'Arundhati speaks Gujarati too which thrilled my grandmother! Very knowledgeable and warm hospitality throughout Jaigad and Ganpatipule.',
+      },
+    ],
+    availability: {
+      days: ['Mon', 'Tue', 'Thu', 'Fri', 'Sat', 'Sun'],
+      workingHours: { start: '07:00', end: '18:30' },
+      slots: [
+        '07:00 AM - 09:00 AM',
+        '09:30 AM - 11:30 AM',
+        '03:30 PM - 05:30 PM',
+        '05:30 PM - 07:00 PM',
+      ],
+      blockedDates: [],
+    },
+  },
+];

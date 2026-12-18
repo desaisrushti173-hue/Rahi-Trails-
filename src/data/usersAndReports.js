@@ -1,0 +1,63 @@
+export const INITIAL_TOURISTS = [
+  {
+    id: 'tourist-1',
+    fullName: 'Aarav Kulkarni',
+    email: 'aarav.kulkarni@example.com',
+    mobile: '9820112233',
+    preferredLanguage: 'Marathi',
+    status: 'active',
+    joinedAt: 'Oct 2026',
+  },
+  {
+    id: 'tourist-2',
+    fullName: 'Neha Deshmukh',
+    email: 'neha.d@example.com',
+    mobile: '9819334455',
+    preferredLanguage: 'English',
+    status: 'active',
+    joinedAt: 'Nov 2026',
+  },
+  {
+    id: 'tourist-3',
+    fullName: 'Siddharth Joshi',
+    email: 'siddharth.j@example.com',
+    mobile: '9764556677',
+    preferredLanguage: 'Hindi',
+    status: 'active',
+    joinedAt: 'Nov 2026',
+  },
+  {
+    id: 'tourist-4',
+    fullName: 'Pooja Shah',
+    email: 'pooja.shah@example.com',
+    mobile: '9825778899',
+    preferredLanguage: 'Gujarati',
+    status: 'active',
+    joinedAt: 'Dec 2026',
+  },
+];
+
+export const INITIAL_REPORTS = [
+  {
+    id: 'REP-201',
+    targetType: 'guide',
+    targetId: 'guide-4',
+    targetName: 'Arundhati Bhopale',
+    reportedBy: 'Tourist (Vikramjit Singh)',
+    reason: 'Requested minor reschedule of Jaigad Fort meeting point 30 mins prior.',
+    severity: 'low',
+    status: 'open',
+    createdAt: '2026-12-11',
+  },
+  {
+    id: 'REP-202',
+    targetType: 'tourist',
+    targetId: 'tourist-4',
+    targetName: 'Pooja Shah',
+    reportedBy: 'Guide (Srushti Desai)',
+    reason: 'Unresponsive on mobile for 45 mins prior to scheduled Ganpatipule slot.',
+    severity: 'medium',
+    status: 'open',
+    createdAt: '2026-12-12',
+  },
+];
