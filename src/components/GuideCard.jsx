@@ -1,54 +1,81 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import {
-  ArrowRight,
   Star,
   MapPin,
   Languages,
   Briefcase,
   BadgeCheck,
   Heart,
+  Clock,
 } from 'lucide-react';
-import { formatINR } from '../utils/formatters';
+import { formatINR, getDayOfWeek, getTodayISO } from '../utils/formatters';
 import { useApp } from '../context/AppContext';
 
-export default function GuideCard({ guide, showBookQuickAction = false }) {
+export default function GuideCard({ guide, showBookQuickAction = false, selectedDate = '' }) {
   const { savedGuideIds, toggleSaveGuide } = useApp();
   const isSaved = savedGuideIds.includes(guide.id);
 
+  // Derive real availability status from guide's actual schedule
+  const checkDate = selectedDate || getTodayISO();
+  const dayName = getDayOfWeek(checkDate);
+  const isBlocked = guide.availability?.blockedDates?.includes(checkDate);
+  const worksOnDay = !guide.availability?.days || guide.availability.days.includes(dayName);
+  const isAvailableOnDate = !isBlocked && worksOnDay && guide.verificationStatus === 'verified';
+
+  const locality = guide.address ? guide.address.split(',')[0] : guide.areasCovered?.[0] || 'Ratnagiri';
+
   return (
-    <div data-cursor="explore" className="group h-full rounded-3xl bg-white border border-[#064B50]/10 shadow-card hover:shadow-elevated hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col">
-      {/* Top Profile Header */}
-      <div className="p-5 pb-0 flex items-start justify-between gap-4">
-        <div className="flex items-center gap-3.5">
+    <article className="group h-full rounded-2xl bg-white border border-[#075B53]/10 shadow-card hover:shadow-elevated hover:-translate-y-0.5 transition-all duration-300 flex flex-col overflow-hidden">
+      {/* Header */}
+      <div className="p-5 pb-4 flex items-start justify-between gap-3">
+        <div className="flex items-start gap-3.5 min-w-0">
           <div className="relative shrink-0">
             <img
               src={guide.avatar}
               alt={guide.name}
-              className="h-16 w-16 rounded-2xl object-cover object-top ring-2 ring-[#F4C76B]/60 transition-transform duration-500 group-hover:scale-105"
+              className="h-16 w-16 rounded-2xl object-cover object-top ring-2 ring-[#F5EBDD]"
+              loading="lazy"
             />
-            {guide.verificationStatus === 'verified' && (
+            {guide.verificationStatus === 'verified' && !guide.isSampleDemo && (
               <span
                 title="Verified Local Guide"
                 className="absolute -bottom-1 -right-1 rounded-full bg-white p-0.5 shadow"
               >
-                <BadgeCheck className="h-4 w-4 text-[#0D8585]" />
+                <BadgeCheck className="h-4 w-4 text-[#075B53]" />
               </span>
             )}
           </div>
-          <div>
-            <div className="flex items-center gap-1.5 flex-wrap">
-              <h3 className="font-heading text-lg font-bold text-[#064B50] leading-tight">
-                {guide.name}
-              </h3>
-            </div>
-            <div className="mt-1 flex items-center gap-2 text-xs">
-              <span className="inline-flex items-center gap-1 font-bold text-[#183438] bg-[#F4C76B]/30 px-2 py-0.5 rounded-full">
-                <Star className="h-3.5 w-3.5 fill-[#F28C28] text-[#F28C28]" />
-                {guide.rating.toFixed(1)}
-              </span>
-              <span className="text-[#183438]/60">
-                ({guide.reviewCount} reviews)
+
+          <div className="min-w-0">
+            <h3 className="font-heading text-base font-bold text-[#1F2933] leading-snug truncate">
+              {guide.name}
+            </h3>
+            <p className="mt-0.5 flex items-center gap-1 text-xs text-[#52606D] truncate">
+              <MapPin className="h-3.5 w-3.5 text-[#E98B36] shrink-0" />
+              <span className="truncate">{locality}, Ratnagiri</span>
+            </p>
+            <div className="mt-1.5 flex flex-wrap items-center gap-2">
+              {guide.reviewCount > 0 && (
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#FAF5EC] border border-[#075B53]/10 px-2 py-0.5 text-[11px] font-semibold text-[#1F2933]">
+                  <Star className="h-3 w-3 fill-[#E98B36] text-[#E98B36]" />
+                  <span className="tabular-nums">{guide.rating.toFixed(1)}</span>
+                  <span className="text-[#52606D] font-normal">({guide.reviewCount})</span>
+                </span>
+              )}
+              <span
+                className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium ${
+                  isAvailableOnDate
+                    ? 'bg-emerald-50 text-emerald-700'
+                    : 'bg-slate-100 text-slate-600'
+                }`}
+              >
+                <Clock className="h-3 w-3" />
+                {isAvailableOnDate
+                  ? selectedDate
+                    ? 'Available'
+                    : 'Available today'
+                  : 'Check dates'}
               </span>
             </div>
           </div>
@@ -57,86 +84,91 @@ export default function GuideCard({ guide, showBookQuickAction = false }) {
         <button
           type="button"
           onClick={() => toggleSaveGuide(guide.id)}
-          aria-label={isSaved ? 'Remove from saved guides' : 'Save guide'}
-          className={`p-2 rounded-xl border transition ${
+          aria-label={isSaved ? `Remove ${guide.name} from saved guides` : `Save ${guide.name}`}
+          className={`shrink-0 p-2 rounded-xl border transition ${
             isSaved
-              ? 'bg-[#F28C28]/10 border-[#F28C28]/40 text-[#F28C28]'
-              : 'bg-[#FFF9EF] border-[#064B50]/10 text-[#183438]/50 hover:text-[#F28C28]'
+              ? 'bg-[#E98B36]/10 border-[#E98B36]/40 text-[#E98B36]'
+              : 'bg-[#FAF5EC] border-[#075B53]/10 text-[#52606D] hover:text-[#E98B36]'
           }`}
         >
-          <Heart className={`h-4 w-4 ${isSaved ? 'fill-[#F28C28]' : ''}`} />
+          <Heart className={`h-4 w-4 ${isSaved ? 'fill-[#E98B36]' : ''}`} />
         </button>
       </div>
 
-      {/* Details */}
-      <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
-        <div className="space-y-2.5 text-sm">
+      {/* Body */}
+      <div className="px-5 pb-5 flex-1 flex flex-col justify-between gap-4">
+        <div className="space-y-2.5">
           {guide.isSampleDemo && (
-            <span className="inline-block rounded-md bg-[#064B50]/5 border border-[#064B50]/10 px-2 py-0.5 text-[11px] font-medium text-[#064B50]/80">
-              Sample Demonstration Profile
+            <span className="inline-block rounded-md bg-[#F5EBDD] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#075B53]">
+              Sample Profile
             </span>
           )}
 
-          <p className="text-[#183438]/80 text-xs leading-relaxed line-clamp-2">
+          <p className="text-xs text-[#52606D] leading-relaxed line-clamp-2">
             {guide.shortBio}
           </p>
 
-          <div className="flex items-start gap-2 text-xs text-[#183438]/80">
-            <Languages className="h-4 w-4 text-[#0D8585] shrink-0 mt-0.5" />
-            <span>
-              <strong className="text-[#064B50]">Speaks:</strong>{' '}
-              {guide.languages.join(', ')}
-            </span>
+          <div className="space-y-1.5 text-xs text-[#1F2933]">
+            <div className="flex items-start gap-2">
+              <Languages className="h-3.5 w-3.5 text-[#075B53] shrink-0 mt-0.5" />
+              <span className="text-[#52606D]">
+                <strong className="text-[#1F2933] font-medium">Languages:</strong>{' '}
+                {guide.languages.join(', ')}
+              </span>
+            </div>
+
+            <div className="flex items-start gap-2">
+              <Briefcase className="h-3.5 w-3.5 text-[#075B53] shrink-0 mt-0.5" />
+              <span className="text-[#52606D]">
+                <strong className="text-[#1F2933] font-medium">Experience:</strong>{' '}
+                {guide.experienceYears} {guide.experienceYears === 1 ? 'year' : 'years'} locally
+              </span>
+            </div>
           </div>
 
-          <div className="flex items-start gap-2 text-xs text-[#183438]/80">
-            <MapPin className="h-4 w-4 text-[#F28C28] shrink-0 mt-0.5" />
-            <span>
-              <strong className="text-[#064B50]">Covers:</strong>{' '}
-              {guide.areasCovered.join(', ')}
-            </span>
-          </div>
-
-          <div className="flex items-center gap-2 text-xs text-[#183438]/80">
-            <Briefcase className="h-4 w-4 text-[#0D8585] shrink-0" />
-            <span>
-              <strong className="text-[#064B50]">Experience:</strong>{' '}
-              {guide.experienceYears} {guide.experienceYears === 1 ? 'year' : 'years'} guiding locally
-            </span>
+          {/* Specialization / Areas chips */}
+          <div className="flex flex-wrap gap-1.5 pt-1">
+            {guide.areasCovered.slice(0, 3).map((area) => (
+              <span
+                key={area}
+                className="rounded-lg bg-[#FAF5EC] border border-[#075B53]/10 px-2 py-0.5 text-[11px] font-medium text-[#075B53]"
+              >
+                {area}
+              </span>
+            ))}
           </div>
         </div>
 
-        {/* Footer Price + Actions */}
-        <div className="pt-4 border-t border-[#064B50]/10 flex items-center justify-between gap-2">
+        {/* Footer */}
+        <div className="pt-4 border-t border-[#075B53]/10 flex items-center justify-between gap-2">
           <div>
-            <p className="text-[11px] uppercase tracking-wider text-[#183438]/55 font-semibold">
-              Hourly Rate
+            <p className="text-[10px] uppercase tracking-wider text-[#52606D] font-semibold">
+              Starting at
             </p>
-            <p className="font-heading text-lg font-extrabold text-[#064B50]">
+            <p className="font-heading text-lg font-bold text-[#075B53] tabular-nums leading-tight">
               {formatINR(guide.hourlyRate)}
-              <span className="text-xs font-medium text-[#183438]/60"> / hr</span>
+              <span className="text-xs font-normal text-[#52606D]"> / hr</span>
             </p>
           </div>
 
           <div className="flex items-center gap-2">
             <Link
               to={`/guides/${guide.id}`}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#064B50]/20 bg-[#FFF9EF] px-3.5 py-2 text-xs font-bold text-[#064B50] hover:bg-[#064B50] hover:text-white transition"
+              className="rounded-xl border border-[#075B53]/20 bg-white px-3.5 py-2 text-xs font-semibold text-[#075B53] hover:border-[#075B53] hover:bg-[#FAF5EC] transition"
             >
               View Profile
-              <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
             {showBookQuickAction && (
               <Link
                 to={`/book/${guide.id}`}
-                className="cta-shimmer hover:after:animate-shimmer rounded-xl bg-[#F28C28] px-3.5 py-2 text-xs font-bold text-white shadow-glow hover:bg-[#df7b18] transition"
+                className="rounded-xl bg-[#E98B36] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#D27624] transition"
               >
-                Book
+                Book Guide
               </Link>
             )}
           </div>
         </div>
       </div>
-    </div>
+    </article>
   );
 }

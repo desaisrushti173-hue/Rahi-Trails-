@@ -10,7 +10,7 @@ import {
 
 const STATUS_MAP = {
   verified: {
-    label: 'Verified Guide',
+    label: 'Verified',
     classes: 'bg-emerald-50 text-emerald-700 border-emerald-200',
     icon: BadgeCheck,
   },
@@ -20,8 +20,8 @@ const STATUS_MAP = {
     icon: Clock,
   },
   accepted: {
-    label: 'Accepted',
-    classes: 'bg-teal-50 text-[#064B50] border-[#0D8585]/30',
+    label: 'Confirmed',
+    classes: 'bg-[#075B53]/8 text-[#075B53] border-[#075B53]/20',
     icon: CheckCircle2,
   },
   completed: {
@@ -51,7 +51,7 @@ const STATUS_MAP = {
   },
   open: {
     label: 'Open Review',
-    classes: 'bg-orange-50 text-[#c96b12] border-orange-200',
+    classes: 'bg-orange-50 text-[#B86016] border-orange-200',
     icon: AlertTriangle,
   },
   resolved: {
@@ -76,9 +76,9 @@ export default function StatusBadge({ status, labelOverride }) {
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold ${cfg.classes}`}
+      className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold whitespace-nowrap ${cfg.classes}`}
     >
-      <Icon className="h-3.5 w-3.5" />
+      <Icon className="h-3 w-3 shrink-0" />
       <span>{labelOverride || cfg.label}</span>
     </span>
   );
