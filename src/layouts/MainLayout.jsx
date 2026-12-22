@@ -6,7 +6,7 @@ import { ScrollTrail } from '../components/MotionPrimitives';
 
 export default function MainLayout({ children }) {
   return (
-    <div className="min-h-screen flex flex-col bg-[#F5EBDD] text-[#1F2933]">
+    <div className="min-h-screen flex flex-col bg-[#FBF9F4] text-[#1F2933]">
       <ScrollTrail />
       <Navbar />
       <main className="flex-1">{children}</main>
