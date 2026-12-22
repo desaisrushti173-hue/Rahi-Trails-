@@ -229,8 +229,13 @@ export function AppProvider({ children }) {
         ],
         reviews: [],
         availability: {
-          days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
-          workingHours: { start: '07:00', end: '18:30' },
+          days: formData.availableDays?.length
+            ? formData.availableDays
+            : ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+          workingHours: {
+            start: formData.workingStart || '07:00',
+            end: formData.workingEnd || '18:30',
+          },
           slots: [
             '07:00 AM - 09:00 AM',
             '09:30 AM - 11:30 AM',
@@ -238,6 +243,7 @@ export function AppProvider({ children }) {
           ],
           blockedDates: [],
         },
+        specializations: formData.specializations || [],
       };
 
       setGuides((prev) => [newGuide, ...prev]);
@@ -281,6 +287,23 @@ export function AppProvider({ children }) {
       showToast('Profile settings updated successfully.', 'success');
     },
     [currentUser, setTourists, setCurrentUser, showToast]
+  );
+
+  const updateGuideProfile = useCallback(
+    (guideId, updates) => {
+      setGuides((prev) =>
+        prev.map((g) => (g.id === guideId ? { ...g, ...updates } : g))
+      );
+      if (currentUser?.role === 'guide' && currentUser.id === guideId && updates.name) {
+        setCurrentUser((prev) => ({
+          ...prev,
+          name: updates.name,
+          mobile: updates.mobile || prev.mobile,
+        }));
+      }
+      showToast('Guide profile updated successfully.', 'success');
+    },
+    [currentUser, setGuides, setCurrentUser, showToast]
   );
 
   // Saved guides toggle
@@ -609,6 +632,7 @@ export function AppProvider({ children }) {
         registerGuide,
         logout,
         updateTouristProfile,
+        updateGuideProfile,
         toggleSaveGuide,
         createBookingRequest,
         updateBookingStatus,

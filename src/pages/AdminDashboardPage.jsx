@@ -77,6 +77,7 @@ export default function AdminDashboardPage() {
   const stats = [
     { label: 'Total Tourists', value: tourists.length, icon: Users, color: 'text-[#064B50]' },
     { label: 'Registered Guides', value: guides.length, icon: UserCheck, color: 'text-[#0D8585]' },
+    { label: 'Total Bookings', value: bookings.length, icon: CalendarCheck, color: 'text-[#064B50]' },
     {
       label: 'Pending Verifications',
       value: pendingGuidesCount,
@@ -100,6 +101,29 @@ export default function AdminDashboardPage() {
       value: cancelledBookingsCount,
       icon: Ban,
       color: 'text-slate-500',
+    },
+  ];
+
+  const bookingStatusOverview = [
+    {
+      label: 'Pending',
+      count: bookings.filter((booking) => booking.status === 'pending').length,
+      barClass: 'bg-amber-500',
+    },
+    {
+      label: 'Accepted',
+      count: bookings.filter((booking) => booking.status === 'accepted').length,
+      barClass: 'bg-[#0D8585]',
+    },
+    {
+      label: 'Completed',
+      count: completedBookingsCount,
+      barClass: 'bg-emerald-600',
+    },
+    {
+      label: 'Cancelled or rejected',
+      count: cancelledBookingsCount,
+      barClass: 'bg-slate-400',
     },
   ];
 
@@ -134,8 +158,8 @@ export default function AdminDashboardPage() {
         </button>
       </div>
 
-      {/* 6 Metrics Grid */}
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+      {/* Platform metrics */}
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
         {stats.map((s) => {
           const Icon = s.icon;
           return (
@@ -150,6 +174,48 @@ export default function AdminDashboardPage() {
           );
         })}
       </div>
+
+      <section
+        aria-labelledby="booking-overview-heading"
+        className="rounded-3xl border border-[#064B50]/10 bg-white p-5 shadow-card sm:p-6"
+      >
+        <div className="mb-5 flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-widest text-[#0D8585]">
+              Platform activity
+            </p>
+            <h2
+              id="booking-overview-heading"
+              className="mt-1 font-heading text-lg font-bold text-[#064B50]"
+            >
+              Booking status overview
+            </h2>
+          </div>
+          <span className="text-xs text-[#183438]/65">Current bookings</span>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {bookingStatusOverview.map((item) => (
+            <div key={item.label}>
+              <div className="mb-1.5 flex items-center justify-between gap-3 text-xs">
+                <span className="font-medium text-[#183438]">{item.label}</span>
+                <span className="tabular-nums font-semibold text-[#064B50]">{item.count}</span>
+              </div>
+              <div
+                className="h-2 overflow-hidden rounded-full bg-[#F5EBDD]"
+                role="img"
+                aria-label={`${item.label}: ${item.count} bookings`}
+              >
+                <div
+                  className={`h-full rounded-full ${item.barClass}`}
+                  style={{
+                    width: `${bookings.length ? (item.count / bookings.length) * 100 : 0}%`,
+                  }}
+                />
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
 
       <SafetyTracker role="admin" />
 

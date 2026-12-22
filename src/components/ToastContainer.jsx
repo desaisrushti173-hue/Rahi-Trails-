@@ -15,20 +15,20 @@ export default function ToastContainer() {
       {toasts.map((toast) => {
         const styles = {
           success: {
-            bg: 'bg-[#064B50] text-white border-[#0D8585]',
-            icon: <CheckCircle2 className="h-5 w-5 text-[#F4C76B] shrink-0" />,
+            bg: 'bg-[#075B53] text-white border-[#054640]',
+            icon: <CheckCircle2 className="h-5 w-5 text-[#F0C571] shrink-0" />,
           },
           error: {
-            bg: 'bg-red-700 text-white border-red-500',
+            bg: 'bg-red-700 text-white border-red-600',
             icon: <AlertCircle className="h-5 w-5 text-red-200 shrink-0" />,
           },
           info: {
-            bg: 'bg-white text-[#183438] border-[#0D8585]/30',
-            icon: <Info className="h-5 w-5 text-[#0D8585] shrink-0" />,
+            bg: 'bg-white text-[#1F2933] border-[#075B53]/20',
+            icon: <Info className="h-5 w-5 text-[#075B53] shrink-0" />,
           },
         }[toast.type] || {
-          bg: 'bg-[#064B50] text-white border-[#0D8585]',
-          icon: <Info className="h-5 w-5 text-[#F4C76B] shrink-0" />,
+          bg: 'bg-[#075B53] text-white border-[#054640]',
+          icon: <Info className="h-5 w-5 text-[#F0C571] shrink-0" />,
         };
 
         return (
